@@ -24,6 +24,7 @@ se envía material a la coordinación; todo lo demás lo hacen el orquestador y 
 | `docs/LECCIONES.md` | Registro versionado: versiones de la skill y estado de las lecciones. |
 | `web/evaluacion.html` | Página web con los resultados y las cifras globales. |
 | `web/procedimiento.html` | Página web con el proceso de evaluación y la rúbrica. |
+| `web/aprendizaje.html` | Página web con las lecciones aprendidas en cada versión. |
 
 De `evals/` se versionan `casos.csv`, `casos/` (documentos públicos de cada título) y
 `ejecuciones/`. Quedan solo en local `historial.md`, las hojas
@@ -251,7 +252,7 @@ identifiquen documentos internos. Cada ejecución añade:
 | «Conclusiones y próximos pasos» | Qué hace ya bien y en qué flojea el asistente, qué comprobará la siguiente ejecución, estado de la valoración de las coordinaciones y número de lecciones en observación. |
 | Pie | Fecha de «Última actualización». |
 
-En `web/asistente.html`, actualiza «Qué ha aprendido el asistente en cada versión»: estado de las
+En `web/aprendizaje.html`, actualiza «Lecciones por versión»: estado de las
 lecciones contrastadas con su tooltip, recuentos de cada estado y fecha de «Última
 actualización».
 
@@ -386,8 +387,9 @@ el estado «Por comprobar» y el seguimiento «Incorporada el <fecha>; validar e
 es la siguiente ejecución de otro título. Si procede de una candidata, su fila en «Lecciones
 candidatas» pasa a «Incorporada como Lnn».
 
-En `web/asistente.html`, añade la nueva versión a la línea temporal de «Qué aprende el
-asistente en cada versión» con su número, commit, fecha y lecciones en «Por comprobar».
+En `web/aprendizaje.html`, añade la nueva versión a la línea temporal de «Lecciones por
+versión» con su número, commit, fecha y lecciones en «Por comprobar». En `web/index.html`,
+actualiza la versión vigente de la cabecera.
 
 ### Estados de una lección
 

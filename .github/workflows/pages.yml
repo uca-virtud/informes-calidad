@@ -34,7 +34,7 @@ jobs:
             echo "::error::Falta el secreto SITE_PASSWORD: la web no se publica sin cifrar."
             exit 1
           fi
-          npx -y staticrypt@3 index.html asistente.html procedimiento.html evaluacion.html -d ../publicar --short --remember 30 \
+          npx -y staticrypt@3 index.html aprendizaje.html procedimiento.html evaluacion.html -d ../publicar --short --remember 30 \
             --template-title "Informes de calidad UCA" \
             --template-instructions "Sitio de uso interno de la Universidad de Cádiz. Introduce la contraseña facilitada por el equipo del proyecto." \
             --template-placeholder "Contraseña" \
@@ -44,6 +44,8 @@ jobs:
             --template-toggle-show "Mostrar contraseña" \
             --template-toggle-hide "Ocultar contraseña" \
             --template-color-primary "#1f3a6e"
+          # StatiCrypt solo cifra HTML: la hoja de estilos común se publica tal cual.
+          cp styles.css ../publicar/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: publicar

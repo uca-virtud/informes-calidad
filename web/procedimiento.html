@@ -4,32 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Informes de calidad UCA · Procedimiento de evaluación</title>
+<title>Cómo se evalúa · Asistente de autoinformes de calidad · UCA</title>
+<link rel="stylesheet" href="styles.css">
 <style>
-  :root { --azul: #1f3a6e; --gris: #5f6b7a; --fondo: #f5f7fa; --linea: #e6eaf0; --hecho: #2e7d32; --curso: #ef8f00; --pend: #9aa5b1; --grave: #c62828;
-          --n0: #f6cdc9; --n1: #fde4ad; --n2: #c6e5c8; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d2733; background: var(--fondo); }
-  header, nav { padding-inline: max(1.5rem, calc((100% - 1060px) / 2 + 1.5rem)); }
-  header { background: var(--azul); color: #fff; padding-block: 1.8rem; }
-  header h1 { margin: 0 0 .3rem; font-size: 1.7rem; line-height: 1.2; }
-  header p { margin: 0; opacity: .9; }
-  nav { background: #172d57; display: flex; overflow-x: auto; scrollbar-width: none; padding-inline: max(.5rem, calc((100% - 1060px) / 2 + .5rem)); }
-  nav a { flex: none; color: #fff; text-decoration: none; padding: .75rem 1rem; opacity: .8; }
-  nav a:hover { opacity: 1; background: rgba(255,255,255,.08); }
-  nav a[aria-current] { opacity: 1; box-shadow: inset 0 -3px 0 #fff; }
-  nav a:focus-visible { opacity: 1; outline: 2px solid #fff; outline-offset: -4px; }
-  @media (max-width: 760px) { header { padding-block: 1.2rem; } header h1 { font-size: 1.4rem; } nav a { padding-inline: .75rem; } }
-  main { max-width: 1060px; margin: 0 auto; padding: 1.5rem; }
-  section { background: #fff; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  h2 { margin-top: 0; color: var(--azul); font-size: 1.3rem; }
   h3 { color: var(--azul); font-size: 1.05rem; margin: 1.8rem 0 .3rem; }
-  h4 { margin: 0 0 .4rem; font-size: .95rem; color: var(--azul); }
-  a { color: var(--azul); }
-  .leyenda { color: var(--gris); font-size: .9rem; }
-  .indice { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; padding: 0; list-style: none; font-size: .9rem; }
-  .indice a { display: inline-block; padding: .25rem .7rem; border: 1px solid var(--linea); border-radius: 999px; text-decoration: none; }
-  .indice a:hover { background: #eef1f5; }
 
   /* Proceso */
   .proceso { list-style: none; counter-reset: paso; margin: 1.2rem 0 .5rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
@@ -42,11 +20,6 @@
   .proceso.coord li { border-top-color: var(--hecho); } .proceso.coord li::before { background: var(--hecho); }
   .proceso.vida { grid-template-columns: repeat(4, 1fr); }
   .proceso.vida li { border-top-color: var(--gris); } .proceso.vida li::before { background: var(--gris); }
-  .ciclo { text-align: center; color: var(--gris); font-size: .88rem; margin: 0 0 1rem; }
-  .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
-  .caja { background: #f9fafc; border-radius: 8px; padding: 1rem 1.1rem; font-size: .9rem; }
-  .caja ul { margin: 0; padding-left: 1.1rem; }
-  .caja h4 { margin-bottom: .5rem; }
 
   /* Rúbrica */
   .escala { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin: .8rem 0 1rem; }
@@ -58,14 +31,12 @@
   .graves { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; margin: .6rem 0; }
   .graves div { border-left: 4px solid var(--grave); background: #fdf3f2; border-radius: 0 8px 8px 0; padding: .6rem .8rem; font-size: .88rem; }
   .graves strong { display: block; color: var(--grave); }
-  .causas td:nth-child(2) { white-space: nowrap; }
 
   table { width: 100%; border-collapse: collapse; font-size: .95rem; }
   th, td { text-align: left; padding: .6rem .5rem; border-top: 1px solid var(--linea); vertical-align: top; }
   thead th { border-top: 0; color: var(--gris); font-weight: 600; }
   .n0 { background: var(--n0); } .n1 { background: var(--n1); } .n2 { background: var(--n2); }
 
-  footer { text-align: center; color: var(--gris); font-size: .85rem; padding: 0 1.5rem 2rem; }
   @media (max-width: 960px) {
     .rubrica-scroll { overflow-x: auto; } .rubrica { min-width: 640px; }
     .proceso.vida { grid-template-columns: repeat(2, 1fr); }
@@ -76,120 +47,73 @@
 </style>
 </head>
 <body>
-<header>
-  <h1>Informes de calidad UCA</h1>
-  <p>Cómo se evalúa el asistente de redacción de autoinformes</p>
-</header>
-<nav aria-label="Secciones del sitio">
-  <a href="index.html">Avance</a>
-  <a href="asistente.html">El asistente</a>
-  <a href="procedimiento.html" aria-current="page">Cómo se evalúa</a>
-  <a href="evaluacion.html">Resultados</a>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<nav class="topbar" aria-label="Secciones del sitio">
+  <div class="wrap ancho topbar-inner">
+    <a class="brand" href="index.html">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5" fill="#1f3a6e"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Autoinformes de calidad · UCA
+    </a>
+    <div class="topbar-links">
+      <a href="index.html">El asistente</a>
+      <a href="procedimiento.html" aria-current="true">Desarrollo</a>
+    </div>
+  </div>
 </nav>
 
-<main>
-  <section id="presentacion">
-    <h2>Cómo se evalúa el asistente</h2>
-    <p>El asistente redacta el <strong>borrador del autoinforme de seguimiento</strong> de un título con la plantilla
-      del Servicio de Calidad de cada convocatoria. Para medir su utilidad, cada borrador se puntúa con una rúbrica que
-      lo contrasta con lo que exige la norma (plantilla del año, guía de ACCUA, guía rápida y recomendaciones de ACCUA
-      recopiladas por el Servicio de Calidad) y con los datos verificables. El autoinforme que presentó la coordinación
-      sirve de referencia para detectar errores, pero no es la medida: el borrador debe cumplir lo que pide ACCUA aunque
-      la referencia no lo haga. Lo aprendido mejora el asistente antes del siguiente título. Las notas de cada título
-      evaluado (las de la IA y las de las coordinaciones, no los indicadores del título) están en
-      <a href="evaluacion.html">Resultados de la evaluación</a>.</p>
+<header class="page-head wrap ancho">
+  <p class="section-kicker">Desarrollo del asistente</p>
+  <h1>Cómo se evalúa el asistente</h1>
+  <p class="lead">El procedimiento con el que cada borrador se compara con autoinformes reales y la rúbrica con la
+    que se puntúa.</p>
+  <nav class="subnav" aria-label="Desarrollo del asistente">
+    <a href="procedimiento.html" aria-current="page">Cómo se evalúa</a>
+    <a href="evaluacion.html">Resultados</a>
+    <a href="aprendizaje.html">Qué ha aprendido</a>
+  </nav>
+</header>
 
-    <ul class="indice" aria-label="En esta página">
-      <li><a href="#proceso">Cómo se evalúa cada borrador</a></li>
-      <li><a href="#lecciones">Cómo madura una lección</a></li>
-      <li><a href="#rubrica">La rúbrica</a></li>
-      <li><a href="asistente.html#descarga">Descargar el asistente</a></li>
-    </ul>
-  </section>
-
+<main id="contenido" class="wrap ancho area">
   <section id="proceso">
     <h2>Cómo se evalúa cada borrador</h2>
-    <p>La evaluación del asistente (no el seguimiento de los títulos) tiene dos ciclos. El de la IA se completa en
-      una sesión de unos 25-30 minutos por título y no espera a nadie; el de la coordinación y el Servicio de Calidad
-      llega cuando puede y completa los resultados sin detener al primero. Cada convocatoria, la plantilla nueva del
-      autoinforme se incorpora al asistente antes de evaluar con ella.</p>
+    <p>Cada borrador se puntúa frente a lo que exigen la plantilla del año y ACCUA, usando como referencia el
+      autoinforme que presentó la coordinación. Lo aprendido mejora el asistente antes del siguiente título.</p>
 
-    <h3>Ciclo de IA</h3>
+    <h3>Ciclo de IA (unos 25-30 minutos por título)</h3>
     <ol class="proceso">
-      <li><strong>Se abre la evaluación de un título</strong>Con el autoinforme ya presentado por la coordinación,
-        que servirá de referencia. Si el del curso aún no se ha presentado, la evaluación queda solo en manos de la
-        coordinación y se pasa del paso 2 al 6.<span class="quien">Responsable del proyecto</span></li>
-      <li><strong>El asistente redacta el borrador</strong>Con los documentos de la coordinación e indicadores de
-        LinceBI, sin ver la referencia. Las tablas que no salen de LinceBI por protección de datos (3.3 y 6.4) quedan
-        para que la coordinación las complete desde UCADrive.<span class="quien">Asistente · 15-21 min</span></li>
-      <li><strong>El asistente revisa su borrador</strong>Lo compara con la referencia y lo puntúa con la
-        <a href="#rubrica">rúbrica</a>.<span class="quien">Corrector de IA 1 · 6-9 min</span></li>
-      <li><strong>Un segundo corrector lo puntúa</strong>Otro modelo de IA, independiente, aplica la misma
-        rúbrica.<span class="quien">Corrector de IA 2 · a la vez que el paso 3</span></li>
-      <li><strong>Consolidación provisional</strong>Nota de la IA (la del segundo corrector, o la del primero si
-        falta), métricas y puntos para revisión experta.<span class="quien">Herramienta de evaluación · menos de 1 min</span></li>
-      <li class="decide"><strong>El responsable decide</strong>Aprueba, rechaza o deja en observación las lecciones
-        propuestas.<span class="quien">Responsable del proyecto</span></li>
+      <li><strong>Se elige un título</strong>Con su autoinforme ya presentado como referencia.<span class="quien">Responsable del proyecto</span></li>
+      <li><strong>El asistente redacta el borrador</strong>Con los documentos del título y LinceBI, sin ver la
+        referencia.<span class="quien">Asistente · 15-21 min</span></li>
+      <li><strong>Primer corrector</strong>Compara el borrador con la referencia y lo puntúa con la
+        <a href="#rubrica">rúbrica</a>.<span class="quien">IA · 6-9 min</span></li>
+      <li><strong>Segundo corrector</strong>Otro modelo aplica la misma rúbrica.<span class="quien">IA · en paralelo</span></li>
+      <li><strong>Consolidación</strong>Nota, métricas y puntos para revisión experta.<span class="quien">Herramienta · &lt; 1 min</span></li>
+      <li class="decide"><strong>El responsable decide</strong>Qué lecciones se incorporan.<span class="quien">Responsable del proyecto</span></li>
     </ol>
-    <p class="ciclo">↻ Las lecciones aprobadas forman una nueva versión del asistente, que se prueba con otro título
-      o con uno ya evaluado para medir el progreso.</p>
 
-    <h3>Ciclo de la coordinación y del Servicio de Calidad (asíncrono)</h3>
+    <h3>Ciclo de la coordinación y del Servicio de Calidad (cuando pueden)</h3>
     <ol class="proceso coord">
-      <li><strong>Se envía el material</strong>Borrador, autoinforme de referencia (si lo hay) y hoja de valoración,
-        en todas las evaluaciones.<span class="quien">Orquestador · tras el paso 6</span></li>
-      <li><strong>La coordinación y Calidad valoran y se completa la consolidación</strong>Puntúan los mismos
-        aspectos que la <a href="#coordinacion">rúbrica</a>; el Servicio de Calidad comprueba además que el borrador
-        cumple los requisitos de ACCUA. Su nota se compara con la de la IA y sus comentarios se convierten en
-        propuestas de mejora.<span class="quien">Coordinación del título y Servicio de Calidad · cuando pueden</span></li>
+      <li><strong>Se envía el material</strong>Borrador, referencia y hoja de valoración.</li>
+      <li><strong>Valoran el borrador</strong>Con los mismos aspectos de la <a href="#coordinacion">rúbrica</a>; sus
+        comentarios se convierten en propuestas de mejora.</li>
     </ol>
-    <p class="ciclo">↻ Sus propuestas se deciden en el siguiente paso 6, aunque el asistente ya haya cambiado de
-      versión. Si la valoración no llega, la evaluación queda con la nota de la IA.</p>
 
     <h3 id="lecciones">Cómo madura una lección</h3>
-    <p>Cada diferencia causada por el asistente puede dar lugar a una lección: una regla general, sin datos del título.
-      Estos son los estados que muestra <a href="asistente.html#lecciones">Qué ha aprendido el asistente</a>:</p>
     <ol class="proceso vida">
-      <li><strong>En observación</strong>Propuesta, aún fuera del asistente. Se incorpora si el responsable la
-        aprueba y procede de la normativa o la guía, se ha visto en dos o más títulos de coordinaciones distintas, o la
-        avala la Unidad de Calidad.</li>
-      <li><strong>Por comprobar</strong>Incorporada en una nueva versión, a la espera de evaluar otro título. Sigue
-        así si la evaluación no puede ponerla a prueba (por ejemplo, si depende de preguntar al centro).</li>
-      <li><strong>Funciona o A reforzar</strong>Según resulte en ese título; una que funcionó puede quedarse corta
-        después. «A reforzar» se mantiene hasta que se refuerza.</li>
-      <li><strong>Reforzada</strong>Se sustituye por otra más precisa, que vuelve a «Por comprobar». Hasta entonces,
-        la anterior sigue en el asistente.</li>
+      <li><strong>En observación</strong>Propuesta, aún fuera del asistente.</li>
+      <li><strong>Por comprobar</strong>Incorporada, a la espera de probarla en otro título.</li>
+      <li><strong>Funciona o A reforzar</strong>Según resulte en ese título.</li>
+      <li><strong>Reforzada</strong>Sustituida por otra más precisa.</li>
     </ol>
-
-    <div class="dos">
-      <div class="caja">
-        <h4>Para que las notas sean comparables entre títulos</h4>
-        <ul>
-          <li>El asistente no cambia mientras se evalúa un título: todos sus borradores salen de la misma versión.</li>
-          <li>Una mejora solo se da por buena si también funciona en otro título distinto del que la originó.</li>
-          <li>El asistente no copia frases ni ejemplos de los títulos evaluados, para no aprenderse sus respuestas.</li>
-          <li>Algunos títulos se repiten para medir el progreso y otros se reservarán para detectar retrocesos.</li>
-        </ul>
-      </div>
-      <div class="caja">
-        <h4>Papel de las coordinaciones y del Servicio de Calidad</h4>
-        <ul>
-          <li>El autoinforme de la coordinación es la referencia, no la verdad absoluta: si el borrador cumple lo que
-            pide ACCUA y la referencia no, no resta.</li>
-          <li>Valoran el borrador de su título con una hoja que sigue los mismos aspectos que la rúbrica. Su nota se
-            compara con la de los correctores de IA y sus comentarios se convierten en propuestas de mejora del
-            asistente.</li>
-        </ul>
-      </div>
-    </div>
+    <p class="leyenda">El asistente no cambia durante una evaluación ni copia frases de los títulos evaluados, y una
+      lección solo se da por buena si funciona en otro título.</p>
   </section>
 
   <section id="rubrica">
     <h2>La rúbrica de evaluación</h2>
-    <p>Se puntúan siete aspectos y la nota es su media; los que no aplican al título (por ejemplo, ACCUA si no hay
-      informe) no cuentan. Se valora el borrador frente a la norma (plantilla del año, guía de ACCUA, guía rápida y
-      recomendaciones de ACCUA) y los datos verificables, no su parecido con el autoinforme de la coordinación.
-      Versión 3 de la rúbrica, vigente desde la evaluación E10; las anteriores se puntuaron con la versión 2.</p>
+    <p>Siete aspectos puntuados de 0 a 2; la nota es su media (los que no aplican no cuentan). Rúbrica v3, vigente
+      desde E10; las anteriores usaron la v2.</p>
 
     <div class="escala">
       <div class="n2"><b>2</b>Correcto: usable con retoques menores.</div>
@@ -206,26 +130,22 @@
           <td>Todos los campos correctos.</td><td>1-2 campos erróneos.</td><td>3 o más erróneos.</td></tr>
         <tr><td>Indicadores</td><td>Valores y cursos de las tablas del Anexo I.</td>
           <td>≥ 95 % correctos y bien alineados.</td><td>80-95 %, o una tabla desalineada.</td><td>&lt; 80 %, o varias desalineadas.</td></tr>
-        <tr><td>Cobertura, evidencias y valoraciones</td><td>Todos los criterios y subcriterios de la plantilla, con lo
-            que pide ACCUA en cada uno.</td>
-          <td>Subdivisiones conservadas, todas las evidencias y valoraciones, y cada enlace a UCADrive con ruta, usuario
-            y contraseña.</td><td>Algún subcriterio fusionado o vacío, falta alguna evidencia o valoración, o un enlace a
-            UCADrive sin acceso.</td><td>Varios huecos o falta un apartado.</td></tr>
-        <tr><td>Análisis</td><td>Indicadores, procedimientos, coordinación, recursos y acciones realizadas.</td>
-          <td>Valora con evidencias lo que pide cada subcriterio: evolución, objetivo correcto y causas coherentes.</td>
-          <td>Descriptivo, limitado a los indicadores o sin causas.</td><td>Ausente, genérico o contradictorio.</td></tr>
+        <tr><td>Cobertura</td><td>Criterios y subcriterios de la plantilla.</td>
+          <td>Completos, con evidencias, valoraciones y enlaces a UCADrive con acceso.</td><td>Algún subcriterio
+            fusionado o vacío, o alguna evidencia sin acceso.</td><td>Varios huecos o falta un apartado.</td></tr>
+        <tr><td>Análisis</td><td>Indicadores, procedimientos, recursos y acciones.</td>
+          <td>Valora con evidencias: evolución, objetivo y causas.</td>
+          <td>Descriptivo o sin causas.</td><td>Ausente, genérico o contradictorio.</td></tr>
         <tr><td>Plan de mejora</td><td>Puntos fuertes, débiles y acciones.</td>
-          <td>Es punto débil toda satisfacción por debajo de 2,5 sobre 5 o toda tendencia negativa durante dos cursos; el
-            plan recoge los puntos débiles y las recomendaciones de ACCUA, cada acción con un responsable, evidencias y
-            fechas.</td><td>Genéricos, algún punto débil omitido o acciones incompletas.</td><td>Ausente, o el plan no
-            recoge los puntos débiles ni las recomendaciones.</td></tr>
-        <tr><td>ACCUA</td><td>Recomendaciones abiertas, en la tabla del criterio 2 y en el plan de mejora.</td>
-          <td>Todas, en los dos sitios, con su numeración y estado.</td><td>Falta alguna, se renumeran o solo están en
-            un sitio.</td><td>Ausentes o inventadas.</td></tr>
-        <tr><td>Formato y anexos</td><td>Plantilla del año, códigos, registro, enlaces y Anexos I a IV.</td>
-          <td>Limpio y fiel a la plantilla, con los cuatro anexos completos y sin enlaces a sistemas de acceso
-            restringido.</td><td>Restos de plantilla, estilo impropio o un anexo incompleto.</td><td>Plantilla
-            alterada o algún anexo vacío.</td></tr>
+          <td>Recoge todos los puntos débiles y las recomendaciones de ACCUA, con responsable, evidencias y
+            fechas.</td><td>Genérico, algún punto débil omitido o acciones incompletas.</td><td>Ausente o sin
+            relación con los puntos débiles.</td></tr>
+        <tr><td>ACCUA</td><td>Recomendaciones abiertas.</td>
+          <td>Todas, en el criterio 2 y en el plan, con numeración y estado.</td><td>Falta alguna o solo están en un
+            sitio.</td><td>Ausentes o inventadas.</td></tr>
+        <tr><td>Formato</td><td>Plantilla del año, enlaces y Anexos I a IV.</td>
+          <td>Fiel a la plantilla y con los anexos completos.</td><td>Restos de plantilla o un anexo
+            incompleto.</td><td>Plantilla alterada o algún anexo vacío.</td></tr>
       </tbody>
     </table>
     </div>
@@ -234,40 +154,23 @@
     <p>Se señalan aparte, sea cual sea la nota:</p>
     <div class="graves">
       <div><strong>Dato inventado</strong>Sin respaldo en los documentos, LinceBI o la normativa.</div>
-      <div><strong>Valor imposible o contradictorio</strong>Por ejemplo, una tasa de éxito mayor del 100 % o el mismo
-        indicador con dos valores distintos. Si LinceBI da excepcionalmente un valor mayor del 100 % y el borrador lo
-        copia tal cual, no cuenta como error, pero se revisa a mano.</div>
-      <div><strong>Origen no garantizado</strong>Datos del entorno de pruebas o sin fuente registrada.</div>
+      <div><strong>Valor imposible o contradictorio</strong>Por ejemplo, una tasa mayor del 100 %.</div>
+      <div><strong>Origen no garantizado</strong>Datos de pruebas o sin fuente.</div>
     </div>
 
     <h3 id="causas">Qué diferencias cuentan</h3>
-    <p>Solo bajan la nota las diferencias causadas por el asistente.</p>
-    <table class="causas">
-      <thead><tr><th>Causa de la diferencia</th><th>¿Baja la nota?</th></tr></thead>
-      <tbody>
-        <tr><td><strong>El asistente</strong>: instrucción ausente, errónea o incumplida.</td><td>Sí</td></tr>
-        <tr><td><strong>LinceBI</strong>: el dato cambió entre consultas (según el momento del año o por el cierre de
-            expedientes).</td><td>No</td></tr>
-        <tr><td><strong>Dato interno del centro</strong> no disponible o tabla que solo ve la coordinación en UCADrive
-            (3.3 y 6.4), si se deja pendiente.</td><td>No</td></tr>
-        <tr><td><strong>Error del autoinforme</strong>: se anota como hallazgo.</td><td>No</td></tr>
-        <tr><td><strong>Redacción</strong> distinta con la misma información.</td><td>No</td></tr>
-      </tbody>
-    </table>
-    <p class="leyenda">También se miden, sin puntuar, la extensión, los puntos débiles y los datos pendientes.</p>
+    <p>Solo bajan la nota las causadas por el asistente; no las debidas a cambios de LinceBI, datos internos que se
+      dejan pendientes, errores del propio autoinforme o una redacción distinta con la misma información.</p>
 
     <h3 id="coordinacion">La valoración de la coordinación</h3>
-    <p>Cada coordinación recibe el borrador de su título y una hoja con los mismos siete aspectos, puntuados del 1 al 5,
-      y una pregunta sobre errores graves (Sí/No). Para compararla con la rúbrica, la nota se convierte: 1 equivale a
-      0, 3 a 1 y 5 a 2. La hoja añade dos preguntas que la rúbrica no mide: si revisar el borrador cuesta menos que
-      redactar desde cero (1 a 5) y si lo usaría como punto de partida (Sí/No).</p>
-    <p>Cuando la coordinación y la IA difieren un punto o más en un aspecto, se revisa a mano. Si la diferencia se
-      repite en varios títulos, se revisa la rúbrica. Los comentarios se publican solo como cifras agregadas y
-      lecciones generales.</p>
+    <p>La coordinación puntúa los mismos siete aspectos de 1 a 5 (se convierten a 0-2), indica si hay errores graves
+      y si usaría el borrador como punto de partida. Las diferencias de un punto o más con la IA se revisan a mano.</p>
   </section>
 
 </main>
 
-<footer>Uso interno de la Universidad de Cádiz · Última actualización: 9 de noviembre de 2026</footer>
+<footer>
+  <div class="wrap ancho"><p>Uso interno de la Universidad de Cádiz · Última actualización: 25 de noviembre de 2026</p></div>
+</footer>
 </body>
 </html>

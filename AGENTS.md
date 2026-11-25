@@ -49,15 +49,18 @@ de `evals/casos/<id>/referencia/`), que está en el repositorio, no en `web/`.
 
 ## Web
 
-- `web/index.html` refleja el estado de las siete fases de `docs/VISION.md`: actualízalo
-  cuando cambie una fase (en `docs/`, en la skill o porque lo comunique el usuario).
+- `web/index.html` es la portada del asistente (qué es, cómo funciona, requisitos, instalación,
+  uso y problemas frecuentes): actualízalo cuando cambien la skill, el MCP, la instalación o el
+  uso, y la versión vigente de su cabecera con cada versión nueva.
 - `web/evaluacion.html` (resultados) se actualiza tras cada ejecución (pasos 6 y 7 del
   procedimiento). `web/procedimiento.html` explica el proceso y la rúbrica: actualízalo cuando
-  cambien en `docs/PROCEDIMIENTO.md` o en `docs/evaluacion/rubrica.md`. `web/asistente.html`
-  explica qué es el asistente, cómo funciona y qué ha aprendido en cada versión: actualízalo cuando
-  cambien la skill, el MCP o el estado de las lecciones (paso 6 del procedimiento).
+  cambien en `docs/PROCEDIMIENTO.md` o en `docs/evaluacion/rubrica.md`. `web/aprendizaje.html`
+  muestra qué ha aprendido el asistente en cada versión: actualízalo cuando cambie el estado de
+  las lecciones (paso 6 del procedimiento).
 - Cada versión nueva de la skill recibe el siguiente número (v7, v8…) en `docs/LECCIONES.md`
-  y en la línea temporal de `web/asistente.html`.
+  y en la línea temporal de `web/aprendizaje.html`.
+- Los estilos comunes van en `web/styles.css`; los propios de una página, en línea. Si añades
+  una página, inclúyela en la lista de StatiCrypt de `.github/workflows/pages.yml`.
 - Al modificar una página, cambia su fecha de «Última actualización».
 - La sal de `web/.staticrypt.json` es fija (no es secreta): cambiarla invalida el
   «Recordarme» de quienes ya accedieron.

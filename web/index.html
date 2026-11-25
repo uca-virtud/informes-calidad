@@ -4,118 +4,183 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Informes de calidad UCA · Avance del proyecto</title>
-<style>
-  :root { --azul: #1f3a6e; --gris: #5f6b7a; --fondo: #f5f7fa; --hecho: #2e7d32; --curso: #ef8f00; --pend: #9aa5b1; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d2733; background: var(--fondo); }
-  header, nav { padding-inline: max(1.5rem, calc((100% - 1060px) / 2 + 1.5rem)); }
-  header { background: var(--azul); color: #fff; padding-block: 1.8rem; }
-  header h1 { margin: 0 0 .3rem; font-size: 1.7rem; line-height: 1.2; }
-  header p { margin: 0; opacity: .9; }
-  nav { background: #172d57; display: flex; overflow-x: auto; scrollbar-width: none; padding-inline: max(.5rem, calc((100% - 1060px) / 2 + .5rem)); }
-  nav a { flex: none; color: #fff; text-decoration: none; padding: .75rem 1rem; opacity: .8; }
-  nav a:hover { opacity: 1; background: rgba(255,255,255,.08); }
-  nav a[aria-current] { opacity: 1; box-shadow: inset 0 -3px 0 #fff; }
-  nav a:focus-visible { opacity: 1; outline: 2px solid #fff; outline-offset: -4px; }
-  @media (max-width: 760px) { header { padding-block: 1.2rem; } header h1 { font-size: 1.4rem; } nav a { padding-inline: .75rem; } }
-  main { max-width: 1060px; margin: 0 auto; padding: 1.5rem; }
-  section { background: #fff; border-radius: 10px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  h2 { margin-top: 0; color: var(--azul); font-size: 1.3rem; }
-  .fases { list-style: none; margin: 0; padding: 0; }
-  .fases li { display: grid; grid-template-columns: 2rem 1fr auto; gap: .8rem; align-items: start; padding: .9rem 0; border-top: 1px solid #e6eaf0; }
-  .fases li:first-child { border-top: 0; }
-  .num { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 600; }
-  .fases strong { display: block; }
-  .fases small { color: var(--gris); }
-  .estado { font-size: .8rem; font-weight: 600; padding: .2rem .6rem; border-radius: 999px; color: #fff; white-space: nowrap; }
-  .hecho { background: var(--hecho); } .curso { background: var(--curso); } .pend { background: var(--pend); }
-  .leyenda { color: var(--gris); font-size: .9rem; }
-  a { color: var(--azul); }
-  footer { text-align: center; color: var(--gris); font-size: .85rem; padding: 0 1.5rem 2rem; }
-</style>
+<title>Asistente de autoinformes de calidad · UCA</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <h1>Informes de calidad UCA</h1>
-  <p>Avance del proyecto de elaboración asistida por IA de los autoinformes de calidad de los títulos</p>
-</header>
-<nav aria-label="Secciones del sitio">
-  <a href="index.html" aria-current="page">Avance</a>
-  <a href="asistente.html">El asistente</a>
-  <a href="procedimiento.html">Cómo se evalúa</a>
-  <a href="evaluacion.html">Resultados</a>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<nav class="topbar" aria-label="Secciones de la página">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="index.html">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2.5" fill="#1f3a6e"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Autoinformes de calidad · UCA
+    </a>
+    <div class="topbar-links">
+      <a href="#requisitos">Requisitos</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#usar">Usar</a>
+      <a href="#problemas">Ayuda</a>
+      <a href="#desarrollo">Desarrollo</a>
+    </div>
+  </div>
 </nav>
 
-<main>
-  <section>
-    <h2>El proyecto</h2>
-    <p>Cada año, las coordinaciones de los títulos rellenan a mano los autoinformes de seguimiento y de
-      renovación de la acreditación (modelo ACCUA/DEVA), recopilando indicadores de LinceBI y documentación
-      interna. El objetivo es que la Unidad de Calidad les envíe un <strong>borrador ya generado con ayuda de la
-      IA</strong>, que la coordinación revisa, completa y aprueba.</p>
+<header class="hero wrap">
+  <h1>Asistente de autoinformes de calidad</h1>
+  <p class="lead">Redacta con Claude el borrador del autoinforme de seguimiento o de renovación de la acreditación
+    de tu título (modelo ACCUA), con la plantilla oficial y los indicadores de LinceBI.</p>
+  <a class="button" href="https://github.com/uca-virtud/informes-calidad/raw/main/dist/uca-informes-calidad.zip">Descargar el asistente</a>
+  <p class="hero-meta">Versión v8 · Seguimiento y renovación · Plantilla de la convocatoria 2027</p>
+</header>
+
+<main id="contenido" class="wrap">
+  <aside class="callout" id="licencia">
+    <p><strong>Solo con una cuenta corporativa de Claude.</strong> Usa la cuenta que te facilite la universidad (Team o
+      Enterprise), nunca una personal (Free, Pro o Max): el autoinforme maneja datos internos del título.</p>
+  </aside>
+
+  <section id="que-es">
+    <h2>Qué hace</h2>
+    <ul class="cards">
+      <li><strong>Recopila los indicadores</strong>Tasas, satisfacción, profesorado y resultados del título desde
+        LinceBI o desde las exportaciones que le aportes.</li>
+      <li><strong>Redacta el análisis</strong>Valora cada criterio con su evolución, puntos fuertes y débiles y
+        propuestas para el plan de mejora.</li>
+      <li><strong>Entrega en Word</strong>Rellena la plantilla oficial y marca como <code>[PENDIENTE]</code> lo que
+        falte para que lo completes.</li>
+    </ul>
+    <p class="muted">El resultado es un <strong>borrador de trabajo</strong>: la coordinación del título y la Comisión
+      de Garantía de Calidad lo revisan, completan y aprueban antes de presentarlo.</p>
   </section>
 
-  <section>
-    <h2>Fases</h2>
-    <p class="leyenda">
-      <span class="estado hecho">Hecho</span>
-      <span class="estado curso">En curso</span>
-      <span class="estado pend">Pendiente</span>
-    </p>
-    <ol class="fases">
-      <li>
-        <span class="num hecho">1</span>
-        <div><strong>Indicadores de calidad en LinceBI</strong>
-          <small>Informe agregado con los indicadores del Anexo I, publicado por el Sistema de Información en
-            noviembre de 2026; el asistente lo consulta primero. Queda pendiente el cuadro de mando.</small></div>
-        <span class="estado hecho">Disponible</span>
+  <section id="como-funciona">
+    <h2>Cómo funciona</h2>
+    <p>Combina tres piezas: <strong>Claude</strong>, que conversa contigo, lee los documentos que aportas y redacta;
+      la <strong>skill de autoinformes</strong>, con las instrucciones, plantillas oficiales y scripts que le dicen
+      cómo elaborar cada autoinforme; y, opcionalmente, la <strong>extensión de LinceBI</strong>, que le permite
+      consultar los indicadores con tus credenciales UCA.</p>
+  </section>
+
+  <section id="requisitos">
+    <h2>Qué necesitas</h2>
+    <ul>
+      <li><strong>Claude</strong> con la cuenta corporativa, en la web o en Claude Desktop, con la ejecución de código
+        y creación de archivos activada.</li>
+      <li><strong>Los indicadores</strong>, por una de estas vías:
+        <ul>
+          <li>la <a href="https://uca-virtud.github.io/lincebi-mcp/">extensión de LinceBI para Claude Desktop</a>
+            <span class="tag">recomendado</span>, que los consulta directamente (fuera del campus, con la VPN de la
+            UCA);</li>
+          <li>o las exportaciones de LinceBI (<code>data.uca.es</code>) en Excel, CSV o PDF, que adjuntas en la
+            conversación.</li>
+        </ul>
       </li>
-      <li>
-        <span class="num hecho">2</span>
-        <div><strong>Conexión de la IA con LinceBI</strong>
-          <small>Servidor MCP que permite a la IA consultar los indicadores.</small></div>
-        <span class="estado hecho">Desarrollada</span>
+      <li><strong>Los documentos del título</strong> que no están en LinceBI:
+        <ul>
+          <li>el <strong>autoinforme del curso anterior</strong> <span class="tag">clave</span>: aporta la tabla de
+            recomendaciones de ACCUA y el plan de mejora vigente;</li>
+          <li>la <strong>memoria verificada</strong> <span class="tag">clave</span>: identificación del título y
+            valores objetivo de las tasas;</li>
+          <li>datos internos del centro: prácticas, convenios y tutores, créditos reconocidos, plazas del doble
+            título y rutas de las evidencias en UCADrive;</li>
+          <li>si los tienes, el plan de mejora actualizado y el último informe de ACCUA.</li>
+        </ul>
       </li>
-      <li>
-        <span class="num hecho">3</span>
-        <div><strong>Asistente de redacción de autoinformes</strong>
-          <small>Disponible para seguimiento y renovación de la acreditación: <a href="asistente.html">qué es y
-            cómo funciona</a>.</small></div>
-        <span class="estado hecho">Desarrollada</span>
-      </li>
-      <li>
-        <span class="num curso">4</span>
-        <div><strong>Pilotaje</strong>
-          <small>Escuela Superior de Ingeniería y Facultad de Filosofía y Letras, para evaluar y mejorar el
-            asistente y todo el proceso. Evaluación con autoinformes reales: 8 evaluaciones con 5 grados, en las que
-            la nota media ha pasado de 0,95 a 1,49 sobre 2. Versión vigente: v8, adaptada a la plantilla de la
-            convocatoria de 2027 y a la revisión del Servicio de Gestión de la Calidad, con 45 lecciones aprendidas:
-            <a href="evaluacion.html">ver resultados</a>.</small></div>
-        <span class="estado curso">En curso</span>
-      </li>
-      <li>
-        <span class="num pend">5</span>
-        <div><strong>Acceso en red con credenciales UCA</strong>
-          <small>Conexión con LinceBI disponible como servicio en red, con autenticación única de la UCA.</small></div>
-        <span class="estado pend">Pendiente</span>
-      </li>
-      <li>
-        <span class="num pend">6</span>
-        <div><strong>Procedimiento de trabajo</strong>
-          <small>Organización entre la unidad técnica informática, la Unidad de Calidad y las coordinaciones.</small></div>
-        <span class="estado pend">Pendiente</span>
-      </li>
-      <li>
-        <span class="num pend">7</span>
-        <div><strong>Despliegue</strong>
-          <small>Resto de facultades y escuelas.</small></div>
-        <span class="estado pend">Pendiente</span>
-      </li>
+    </ul>
+    <p class="muted">En la renovación de la acreditación, el asistente te pedirá los autoinformes e informes de
+      ACCUA de todo el periodo.</p>
+  </section>
+
+  <section id="instalar">
+    <h2>Instalar</h2>
+    <ol class="steps">
+      <li><a href="https://github.com/uca-virtud/informes-calidad/raw/main/dist/uca-informes-calidad.zip">Descarga
+        <code>uca-informes-calidad.zip</code></a>. No lo descomprimas.</li>
+      <li>En Claude, abre <strong>Configuración → Capacidades</strong> y comprueba que la ejecución de código y
+        creación de archivos está activada.</li>
+      <li>En el apartado <strong>Skills</strong>, pulsa <strong>Subir skill</strong> y elige el zip. Asegúrate de que
+        queda activada.</li>
+      <li>Opcional: instala la <a href="https://uca-virtud.github.io/lincebi-mcp/">extensión de LinceBI</a> en Claude
+        Desktop siguiendo sus instrucciones.</li>
     </ol>
+    <p class="muted">La descarga se aloja en el repositorio del proyecto en GitHub y requiere acceso a él. Cuando
+      se publique una versión nueva, sube el zip otra vez para sustituir la anterior.</p>
+  </section>
+
+  <section id="usar">
+    <h2>Usar</h2>
+    <p>Abre una conversación nueva, adjunta los documentos del título y pídeselo con tus palabras:</p>
+    <ul class="examples">
+      <li>«Prepara el autoinforme de seguimiento del Grado en … de la Facultad de …, curso 2025/26, convocatoria
+        2027.»</li>
+      <li>«Ayúdame con el autoinforme de renovación de la acreditación del Máster en …»</li>
+      <li>«Revisa el análisis del criterio 4 y propón acciones de mejora para los puntos débiles.»</li>
+    </ul>
+    <p>Antes de empezar te preguntará lo que falte: el tipo de autoinforme, el título y el centro, el curso y la
+      convocatoria, el campus, de dónde saca los indicadores y, en el seguimiento, si el título va a ACCUA ese año.</p>
+    <p>Te entregará el borrador en Word: en el <strong>seguimiento</strong>, un único documento con la plantilla
+      oficial; en la <strong>renovación</strong>, un documento por criterio y el Anexo I de indicadores, listos para
+      volcar en la plataforma de ACCUA.</p>
+    <p class="muted">No hay autoinforme de seguimiento el primer año tras la verificación ni el año en que el título
+      renueva la acreditación; si lo pides en uno de esos casos, te avisará.</p>
+  </section>
+
+  <section id="problemas">
+    <h2>Problemas frecuentes</h2>
+    <details>
+      <summary>No puedo descargar el zip</summary>
+      <p>La descarga requiere acceso al repositorio del proyecto en GitHub. Pídeselo a la Unidad de Calidad o
+        solicita el zip directamente.</p>
+    </details>
+    <details>
+      <summary>Claude no usa el asistente</summary>
+      <p>Comprueba en Configuración → Capacidades que la skill está activada y que la ejecución de código está
+        habilitada. Menciona en tu petición «autoinforme» y el tipo (seguimiento o renovación).</p>
+    </details>
+    <details>
+      <summary>No consigue los indicadores de LinceBI</summary>
+      <p>Si usas la extensión, fuera del campus conecta antes la VPN de la UCA. Si no la tienes, descarga los
+        informes de LinceBI en Excel, CSV o PDF y adjúntalos.</p>
+      <p>Los indicadores deben proceder de LinceBI de producción (<code>data.uca.es</code>), no del entorno de
+        pruebas.</p>
+    </details>
+    <details>
+      <summary>El borrador tiene muchos <code>[PENDIENTE]</code></summary>
+      <p>Marcan los datos que el asistente no ha encontrado en los indicadores ni en los documentos aportados.
+        Adjunta el documento que falte y pídele que los complete, o rellénalos tú al revisar el borrador.</p>
+    </details>
+    <details>
+      <summary>Algún dato o valoración no es correcto</summary>
+      <p>Pídele que lo corrija indicándole la fuente correcta. Revisa siempre las cifras y la redacción antes de
+        aprobar el autoinforme: es un borrador.</p>
+    </details>
+  </section>
+
+  <section id="desarrollo" class="advanced">
+    <p class="section-kicker">Cómo se ha desarrollado</p>
+    <h2>Un asistente evaluado con autoinformes reales</h2>
+    <p>El asistente está en <strong>pilotaje</strong> en la Escuela Superior de Ingeniería y la Facultad de Filosofía
+      y Letras. Cada versión se compara con autoinformes reales de la convocatoria anterior y se mejora con lo
+      aprendido.</p>
+    <div class="cifras">
+      <div><b>9</b>evaluaciones con 6 títulos</div>
+      <div><b>0,95 → 1,48</b>nota media sobre 2</div>
+      <div><b>v8</b>versión vigente</div>
+    </div>
+    <ul class="cards enlaces">
+      <li><a class="tarjeta" href="procedimiento.html"><strong>Cómo se evalúa</strong>El procedimiento y la rúbrica
+        con la que se compara cada borrador.</a></li>
+      <li><a class="tarjeta" href="evaluacion.html"><strong>Resultados</strong>La nota y los errores de cada
+        evaluación y su evolución por versión.</a></li>
+      <li><a class="tarjeta" href="aprendizaje.html"><strong>Qué ha aprendido</strong>Las lecciones incorporadas en
+        cada versión y si se han comprobado.</a></li>
+    </ul>
   </section>
 </main>
 
-<footer>Uso interno de la Universidad de Cádiz · Última actualización: 9 de noviembre de 2026</footer>
+<footer>
+  <div class="wrap"><p>Uso interno de la Universidad de Cádiz · Última actualización: 25 de noviembre de 2026</p></div>
+</footer>
 </body>
 </html>
