@@ -76,14 +76,24 @@ Pregunta (con `AskUserQuestion` si falta) por:
    pública, que el Servicio de Gestión de la Calidad hace solo a los títulos que van a
    ACCUA. En la renovación todo aplica siempre.
 
-### Documentos a solicitar al usuario (paso obligatorio)
+### Documentos del título (paso obligatorio)
 
 En la **renovación**, la lista de documentos es la de `references/estructura-renovacion.md`
-(todos los autoinformes e informes de ACCUA del periodo). En el **seguimiento**:
+(todos los autoinformes e informes de ACCUA del periodo). En el **seguimiento**, los dos
+documentos clave que se describen abajo.
 
 LinceBI aporta lo cuantitativo (indicadores ISGC, tasas, calificaciones, personal
-académico). Lo cualitativo e histórico NO está en LinceBI y hay que pedírselo al usuario.
-**Al iniciar el autoinforme, solicita explícitamente estos dos documentos con
+académico). Lo cualitativo e histórico NO está en LinceBI y hay que obtenerlo de los
+documentos del título. **Al iniciar el autoinforme, pregunta con `AskUserQuestion` cómo
+obtenerlos**:
+
+- **Los aporto yo** (recomendado): el usuario los adjunta o pega su enlace. Son las
+  versiones que la coordinación tiene por buenas, incluidas las que aún no se han
+  publicado, y evitan errores de selección.
+- **Búscalos en la web del centro**: los localizas tú en la web pública (ver «Búsqueda en
+  la web del centro» más abajo).
+
+Si el usuario elige aportarlos, **solicita explícitamente estos dos documentos con
 `AskUserQuestion`** (con selección múltiple):
 
 - **El autoinforme de seguimiento del curso anterior** — *clave*. Es la fuente más útil:
@@ -104,6 +114,36 @@ autoinforme). Suelen ser innecesarios si se dispone del autoinforme anterior. El
 informe de ACCUA de cada título está publicado en el portal de informes de títulos de ACCUA
 (<https://ws262.juntadeandalucia.es/accua/?id=informestitulos>): indícaselo al usuario si no
 lo tiene y consúltalo si dispones de acceso web.
+
+#### Búsqueda en la web del centro
+
+Solo si el usuario la elige. Necesitas acceso web (búsqueda o lectura de páginas): si no lo
+tienes, díselo y pídele que aporte los documentos.
+
+1. Localiza la página del título: búscalo en <https://www.uca.es/grados/> o en el listado
+   de másteres de la UCA, que enlazan a la web del centro; si no aparece, parte de
+   <https://www.uca.es/centros/>. Recorre la página del título y sus subpáginas de calidad,
+   informes y datos generales; muchos enlaces están dentro de desplegables.
+2. Identifica cada documento por el texto del enlace, el nombre del fichero y la fecha de
+   su ruta (`/wp-content/uploads/AAAA/MM/`):
+   - **autoinforme anterior**: el de seguimiento (o renovación) del curso anterior al del
+     autoinforme que se redacta;
+   - **memoria**: la vigente en el curso del autoinforme (la verificada o su última
+     modificación);
+   - **último informe de ACCUA** (seguimiento, modificación o renovación): en la web del
+     centro o en el portal de informes de títulos de ACCUA;
+   - en la renovación, todos los autoinformes e informes de ACCUA del periodo.
+3. **Confirma antes de usar nada**: muestra con `AskUserQuestion`, para cada documento, el
+   candidato elegido (texto del enlace, URL y fecha). Si hay varios candidatos (versiones,
+   memoria original y modificada) o falta alguno, muéstralos y pregunta cuál usar; no
+   elijas por tu cuenta. Lo que no encuentres, pídeselo al usuario o déjalo
+   `[PENDIENTE: no localizado en la web del centro]`.
+4. Lee los documentos confirmados desde su URL pública (`uca.es` o el portal de ACCUA) y
+   cita esa URL como fuente. Nunca uses documentos de acceso restringido (UCADrive,
+   Colabora, Campus Virtual).
+
+La web pública no contiene los datos internos del centro ni el plan de mejora vivo: pídelos
+igualmente como se indica a continuación.
 
 **Pide también, en la misma pregunta inicial, los datos internos del centro** que no
 están en LinceBI y que las coordinaciones sí incluyen: plazas del título doble; prácticas

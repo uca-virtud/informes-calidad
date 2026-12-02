@@ -32,9 +32,11 @@ Los Anexos II (personal académico), III (prácticas externas, lo aporta el cent
 | Plan de mejora final | Sí | No: se valora el impacto de las acciones del periodo |
 | Evidencias | Solo si va a ACCUA | Siempre: bloques "Evidencias según guía ACCUA" y enlaces a UCADrive |
 
-## Documentos que hay que pedir al usuario
+## Documentos del título
 
-Además de la **memoria verificada** (objetivos de las tasas, plazas, modalidad):
+Los aporta el usuario o, si lo prefiere, los buscas en la web del centro (ver «Documentos
+del título» en `SKILL.md`); los enlaces a UCADrive o Colabora y los datos internos los
+aporta siempre el usuario. Además de la **memoria verificada** (objetivos de las tasas, plazas, modalidad):
 
 - **Todos los autoinformes de seguimiento del periodo** — *clave*. Aportan los puntos
   fuertes y débiles por curso, las acciones de mejora y sus códigos (`PF/PD/AM-…`).
