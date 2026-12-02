@@ -100,7 +100,10 @@ académico). Lo cualitativo e histórico NO está en LinceBI y hay que pedírsel
 Documentos adicionales, solo si se quiere afinar o verificar (opcionales): el **plan de
 mejora vivo** del título (para responsables y fechas exactos de cada acción) y el **informe
 de ACCUA** original (para confirmar que no hay recomendaciones posteriores al último
-autoinforme). Suelen ser innecesarios si se dispone del autoinforme anterior.
+autoinforme). Suelen ser innecesarios si se dispone del autoinforme anterior. El último
+informe de ACCUA de cada título está publicado en el portal de informes de títulos de ACCUA
+(<https://ws262.juntadeandalucia.es/accua/?id=informestitulos>): indícaselo al usuario si no
+lo tiene y consúltalo si dispones de acceso web.
 
 **Pide también, en la misma pregunta inicial, los datos internos del centro** que no
 están en LinceBI y que las coordinaciones sí incluyen: plazas del título doble; prácticas

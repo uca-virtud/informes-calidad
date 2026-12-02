@@ -24,8 +24,9 @@ v0 y v1 son la skill anterior (`old-skills/`, solo local), por eso no tienen com
 | v6 | `6f9f6cf` | + L11b, L28 | E08-GHUM |
 | v7 | `f759c6e` | + L19b, L23b, L25b, L26b, L27b, L29; correcciones de los scripts (C15, C16) | E09-MEH |
 | v8 | 9f7a4fe | + L30-L38: plantilla de 2027 y materiales del Servicio de Gestión de la Calidad (guía rápida, recomendaciones de ACCUA, informe agregado de LinceBI); refuerzan L9, L13, L15 y L21 | E10-GH 2025-26 (sin referencia: valoración de la coordinación pendiente) |
+| v9 | pendiente | + L39: plantilla y guía breve definitivas de diciembre de 2026 del Servicio de Gestión de la Calidad (retoques de redacción, sin cambios de estructura) | — |
 
-Versión vigente: **v8** (commit 9f7a4fe).
+Versión vigente: **v9** (commit pendiente).
 
 ## Lecciones y estado en la skill
 
@@ -37,7 +38,7 @@ responsable apruebe su refuerzo.
 
 «Estado» usa el vocabulario de la web ([significado](PROCEDIMIENTO.md#estados-de-una-lección))
 y «Seguimiento», la cronología que lo justifica. Estado actual: 14 Funciona, 13 Reforzada,
-5 A reforzar, 13 Por comprobar.
+5 A reforzar, 14 Por comprobar.
 
 Las lecciones de la v8 (L30-L38) no proceden de un error repetido en varios títulos, sino de
 la norma: la plantilla de 2027 y las revisiones del Servicio de Gestión de la Calidad
@@ -92,6 +93,7 @@ decisión de Calidad, la anterior pasa a «Reforzada» con remisión a la nueva.
 | L36 | Por comprobar | Prevención de las recomendaciones de ACCUA: repasar por criterio lo que se «debe valorar» (información pública con un enlace por elemento, PTGAS en el 5.4, empleadores en el 7.4, egresados por cohortes, 7.6); no afirmar la ausencia de un elemento del SGC sin consultar la web del centro | E06, E07 (norma: recomendaciones de ACCUA 2022-2026) | `recomendaciones-accua.md`, `guia-redaccion.md` (checklist 19), `SKILL.md` | Incorporada el 9-11-2026 |
 | L37 | Por comprobar | Anexo I primero del informe agregado del autoinforme en LinceBI; si falla, de los informes disgregados; registrar la fuente en `extraccion` | — (norma: Servicio de Gestión de la Calidad) | `SKILL.md`, `mapa-indicadores-lincebi.md` | Incorporada el 9-11-2026 |
 | L38 | Por comprobar | Referencias institucionales vigentes: Política de Calidad del BOUCA del 29-9-2026, P04 de enero de 2023 y P07 v3.3 de 2026 (el script corrige los enlaces), P05 de 2026, datos que «se comprueban en el Sistema de Información», seguimiento solo de grado y máster | E07 (norma: revisión de Calidad) | `SKILL.md`, `estructura-autoinforme.md`, `assets/bloques_reutilizables_uca.md`, `scripts/rellenar_autoinforme.py` | Incorporada el 9-11-2026 |
+| L39 | Por comprobar | El último informe de ACCUA (y los del periodo, en la renovación) se localiza en el portal de informes de títulos de ACCUA; la skill lo indica al usuario o lo consulta si tiene acceso web | — (norma: guía breve definitiva del Servicio de Gestión de la Calidad) | `SKILL.md`, `estructura-autoinforme.md`, `estructura-renovacion.md`, `assets/plantilla_autoinforme_seguimiento.docx` (rev5) | Incorporada el 2-12-2026 |
 
 ### Lecciones candidatas
 

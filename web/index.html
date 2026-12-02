@@ -30,8 +30,8 @@
   <h1>Asistente de autoinformes de calidad</h1>
   <p class="lead">Redacta con Claude el borrador del autoinforme de seguimiento o de renovación de la acreditación
     de tu título (modelo ACCUA), con la plantilla oficial y los indicadores de LinceBI.</p>
-  <a class="button" href="https://github.com/uca-virtud/informes-calidad/raw/main/dist/uca-informes-calidad.zip">Descargar el asistente</a>
-  <p class="hero-meta">Versión v8 · Seguimiento y renovación · Plantilla de la convocatoria 2027</p>
+  <a class="button" href="#instalar">Activar el asistente</a>
+  <p class="hero-meta">Versión v9 · Seguimiento y renovación · Plantilla de la convocatoria 2027</p>
 </header>
 
 <main id="contenido" class="wrap">
@@ -84,7 +84,9 @@
             valores objetivo de las tasas;</li>
           <li>datos internos del centro: prácticas, convenios y tutores, créditos reconocidos, plazas del doble
             título y rutas de las evidencias en UCADrive;</li>
-          <li>si los tienes, el plan de mejora actualizado y el último informe de ACCUA.</li>
+          <li>si los tienes, el plan de mejora actualizado y el último informe de ACCUA (publicado en el
+            <a href="https://ws262.juntadeandalucia.es/accua/?id=informestitulos">portal de informes de títulos de
+            ACCUA</a>).</li>
         </ul>
       </li>
     </ul>
@@ -94,18 +96,20 @@
 
   <section id="instalar">
     <h2>Instalar</h2>
+    <p>El asistente está publicado para toda la organización: no tienes que descargar nada.</p>
     <ol class="steps">
-      <li><a href="https://github.com/uca-virtud/informes-calidad/raw/main/dist/uca-informes-calidad.zip">Descarga
-        <code>uca-informes-calidad.zip</code></a>. No lo descomprimas.</li>
-      <li>En Claude, abre <strong>Configuración → Capacidades</strong> y comprueba que la ejecución de código y
-        creación de archivos está activada.</li>
-      <li>En el apartado <strong>Skills</strong>, pulsa <strong>Subir skill</strong> y elige el zip. Asegúrate de que
-        queda activada.</li>
+      <li>Entra en Claude con la cuenta corporativa y abre <strong>Configuración → Capacidades</strong>. Comprueba
+        que la ejecución de código y creación de archivos está activada.</li>
+      <li>En el apartado <strong>Skills</strong>, busca <strong>uca-informes-calidad</strong> y actívala.</li>
       <li>Opcional: instala la <a href="https://uca-virtud.github.io/lincebi-mcp/">extensión de LinceBI</a> en Claude
         Desktop siguiendo sus instrucciones.</li>
     </ol>
-    <p class="muted">La descarga se aloja en el repositorio del proyecto en GitHub y requiere acceso a él. Cuando
-      se publique una versión nueva, sube el zip otra vez para sustituir la anterior.</p>
+    <p class="muted">Las versiones nuevas se publican para toda la organización y te llegan sin hacer nada.
+      Si usas una cuenta de Claude ajena a la organización, puedes
+      <a href="https://github.com/uca-virtud/informes-calidad/raw/main/dist/uca-informes-calidad.zip">descargar
+      <code>uca-informes-calidad.zip</code></a> (requiere acceso al repositorio del proyecto en GitHub) y subirlo,
+      sin descomprimirlo, con <strong>Subir skill</strong> en el mismo apartado; con cada versión nueva, súbelo otra
+      vez.</p>
   </section>
 
   <section id="usar">
@@ -129,9 +133,10 @@
   <section id="problemas">
     <h2>Problemas frecuentes</h2>
     <details>
-      <summary>No puedo descargar el zip</summary>
-      <p>La descarga requiere acceso al repositorio del proyecto en GitHub. Pídeselo a la Unidad de Calidad o
-        solicita el zip directamente.</p>
+      <summary>No encuentro el asistente en Configuración</summary>
+      <p>Solo aparece si entras con la cuenta corporativa de la organización. Si usas otra cuenta, sube el zip
+        como se explica en <a href="#instalar">Instalar</a>; su descarga requiere acceso al repositorio del
+        proyecto en GitHub: pídeselo a la Unidad de Calidad o solicita el zip directamente.</p>
     </details>
     <details>
       <summary>Claude no usa el asistente</summary>
@@ -166,7 +171,7 @@
     <div class="cifras">
       <div><b>9</b>evaluaciones con 6 títulos</div>
       <div><b>0,95 → 1,48</b>nota media sobre 2</div>
-      <div><b>v8</b>versión vigente</div>
+      <div><b>v9</b>versión vigente</div>
     </div>
     <ul class="cards enlaces">
       <li><a class="tarjeta" href="procedimiento.html"><strong>Cómo se evalúa</strong>El procedimiento y la rúbrica
@@ -180,7 +185,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><p>Uso interno de la Universidad de Cádiz · Última actualización: 25 de noviembre de 2026</p></div>
+  <div class="wrap"><p>Uso interno de la Universidad de Cádiz · Última actualización: 2 de diciembre de 2026</p></div>
 </footer>
 </body>
 </html>

@@ -45,7 +45,8 @@ no se versionan.
 de estilos común (`styles.css`); los estilos propios de cada página van en línea.
 
 - `index.html`: portada del asistente: qué es, cómo funciona (agente de IA, skill y MCP de
-  LinceBI), requisitos, descarga e instalación de la skill en zip, uso, problemas frecuentes y
+  LinceBI), requisitos, activación de la skill publicada en la organización (y el zip para
+  cuentas ajenas a ella), uso, problemas frecuentes y
   acceso al área de desarrollo.
 - Área de desarrollo, con navegación propia:
   - `procedimiento.html`: cómo se evalúa la skill: proceso de evaluación y rúbrica.

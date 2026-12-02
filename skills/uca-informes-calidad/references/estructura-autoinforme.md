@@ -68,7 +68,9 @@ del BOUCA de 29-9-2026—, composición de la CGC —remite a su página web en 
 enumerar miembros—) y **P03** (diseño, seguimiento y mejora del programa formativo,
 extinción). Incluye tabla de recomendaciones del último informe ACCUA: informe y fecha,
 recomendaciones literales (una por fila, con su número original) y acciones de mejora.
-Arrastrar TODAS las recomendaciones ACCUA hasta que la agencia las dé por cerradas.
+Arrastrar TODAS las recomendaciones ACCUA hasta que la agencia las dé por cerradas. El
+último informe se consulta en el portal de informes de títulos de ACCUA
+(<https://ws262.juntadeandalucia.es/accua/?id=informestitulos>).
 
 ### Criterio 3 — Diseño, organización y desarrollo del programa formativo
 Subcriterios (numeración de la plantilla):

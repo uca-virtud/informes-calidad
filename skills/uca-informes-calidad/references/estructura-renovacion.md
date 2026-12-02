@@ -39,7 +39,9 @@ Además de la **memoria verificada** (objetivos de las tasas, plazas, modalidad)
 - **Todos los autoinformes de seguimiento del periodo** — *clave*. Aportan los puntos
   fuertes y débiles por curso, las acciones de mejora y sus códigos (`PF/PD/AM-…`).
 - **Último informe de renovación de ACCUA** e **informes de seguimiento de ACCUA del
-  periodo** — *clave*. Alimentan las dos tablas del subcriterio 2.4.
+  periodo** — *clave*. Alimentan las dos tablas del subcriterio 2.4. Están publicados en el
+  portal de informes de títulos de ACCUA
+  (<https://ws262.juntadeandalucia.es/accua/?id=informestitulos>).
 - **Informes de modificación del título** del periodo (fecha y recomendaciones), si los hay.
 - **Enlaces a evidencias en UCADrive/Colabora** (actas de la CGC, auditoría de la IPD,
   rúbricas y listados de TFG/TFM, memorias de prácticas, personal de apoyo…).
